@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  whatsapp-sms:
+    build: .
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./.wwebjs_auth:/app/.wwebjs_auth
+      - ./database.json:/app/database.json
+    environment:
+      - PORT=3001
+      - HEADLESS=true
+      - CHROME_PATH=/usr/bin/chromium
+    restart: unless-stopped
